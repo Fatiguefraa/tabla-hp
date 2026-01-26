@@ -1,0 +1,7 @@
+{
+  "name": "harry_potterP",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
