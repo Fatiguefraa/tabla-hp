@@ -1,20 +1,43 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
+<ion-header>
+  <ion-toolbar class="hp-toolbar">
     <ion-title>
-      Blank
+      <span id="lugar-nombre">Cargando...</span>
+      <span id="clima-texto"></span>
+      <img id="clima-icono" width="30" style="vertical-align: middle" />
     </ion-title>
   </ion-toolbar>
 </ion-header>
-
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+<ion-content class="hp-content ion-padding">
+  <div class="buscador-hp">
+    <ion-item lines="none">
+      <ion-label position="floating" style="color: var(--hp-gold)"
+        >ID del Personaje</ion-label
+      >
+      <ion-input id="input-id"></ion-input>
+    </ion-item>
+    <ion-button
+      expand="block"
+      id="btn-enviar"
+      class="hp-button"
+      style="
+        --background: var(--hp-burgundy);
+        --color: rgb(9, 9, 9);
+        margin-top: 20px;
+      "
+    >
+      ✨ Revelar Personaje
+    </ion-button>
   </div>
+
+  <table class="hp-table">
+    <thead>
+      <tr>
+        <th>Retrato</th>
+        <th>Nombre</th>
+        <th>Casa</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-hp"></tbody>
+  </table>
 </ion-content>

@@ -1,27 +1,78 @@
-#container {
+/* Variables de la paleta minimalista mágica */
+:host {
+  --hp-burgundy: #740001;
+  --hp-gold: #c5a059;
+  --hp-paper: #fdf5e6; /* Tono pergamino claro */
+}
+ion-content.hp-content {
+  --background: #fdf5e6 !important; /* Color crema de pergamino */
+  background: #fdf5e6 url('https://www.transparenttextures.com/patterns/old-paper.png') !important;
+  color: #000000 !important; /* Letras siempre negras */
+}
+
+ion-toolbar.hp-toolbar {
+  --background: #ffffff !important;
+  --color: #740001 !important;
+  border-bottom: 2px solid #c5a059 !important;
+}
+
+/* 3. El buscador con efecto de tarjeta flotante */
+.buscador-hp {
+  margin: 20px;
+  padding: 15px;
+  background: #ffffff !important;
+  border-radius: 15px;
+  border: 1px solid var(--hp-gold);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+}
+
+/* IMPORTANTE: Estilo para que las letras del input se vean */
+ion-item {
+  --background: transparent !important;
+  --color: #333333 !important; /* Letras oscuras en el buscador */
+  --placeholder-color: #666666 !important;
+}
+
+/* La tabla debe ser blanca para resaltar sobre el fondo */
+.hp-table {
+  width: 100%;
+  background: white !important;
+  color: black !important;
+  border-collapse: collapse;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.hp-table th {
+  color: #c5a059 !important;
+  border-bottom: 2px solid #c5a059;
+  padding: 10px;
+}
+
+.hp-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  color: #333333 !important;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+/* 5. Imagen circular del personaje */
+.img-hp {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid var(--hp-gold);
+  object-fit: cover;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
 
-  color: #8c8c8c;
-
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
+/* 6. Botón de borrar minimalista */
+.btn-borrar {
+  background: transparent !important;
+  color: #cc0000 !important;
+  border: 1px solid #cc0000 !important;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  cursor: pointer;
 }
