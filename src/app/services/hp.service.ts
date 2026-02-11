@@ -57,4 +57,26 @@ export class HpService {
       return null;
     }
   }
+
+  async getnewsbycategory(category: string) {
+  try {
+    const apiKey = "b744fe41d7824372abbd03c68c3d556f";
+    const url = `https://newsapi.org/v2/everything?q=Harry+Potter&language=en&sortBy=relevancy&apiKey=${apiKey}`;
+    
+    const response = await fetch(url, {
+      headers: {
+        'X-Api-Key': apiKey 
+      }
+    });
+
+    const data = await response.json();
+    console.log("Respuesta de la API:", data);
+
+    return data.articles || [];
+    
+  } catch (error) {
+    console.error("Error de red:", error);
+    return [];
+  }
+}
 }

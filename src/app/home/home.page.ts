@@ -1,7 +1,10 @@
 import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonLabel, IonItem, IonInput, IonButton } from '@ionic/angular/standalone';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonLabel, IonItem, IonInput, IonButton, IonIcon } from '@ionic/angular/standalone';
 import { HpService } from '../services/hp.service';
 import { ViewEncapsulation } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { addIcons } from 'ionicons';
+import { add } from 'ionicons/icons';
 
 
 @Component({
@@ -9,10 +12,12 @@ import { ViewEncapsulation } from '@angular/core';
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
   encapsulation: ViewEncapsulation.None,
-  imports: [IonButton, IonInput, IonItem, IonLabel, IonHeader, IonToolbar, IonTitle, IonContent],
+  imports: [RouterLink, IonIcon, IonButton, IonInput, IonItem, IonLabel, IonHeader, IonToolbar, IonTitle, IonContent],
 })
 export class HomePage {
-  constructor(private hpService: HpService) {}
+  constructor(private hpService: HpService) {
+    addIcons({ newspaperOutline: add });
+  }
 
   ngOnInit() {
     //Cargar la info del clima 

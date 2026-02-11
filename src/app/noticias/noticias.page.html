@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar class="hp-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Atrás"></ion-back-button>
+    </ion-buttons>
+    <ion-title>El Profeta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="hp-content ion-padding">
+  <div class="news-container">
+    @for (noticia of noticias; track $index) {
+      <div class="news-card">
+        <div class="image-container">
+          <img [src]="noticia.urlToImage || 'https://placehold.co/600x400/fdf5e6/740001?text=El+Profeta'" class="img-hp-noticia">
+        </div>
+
+        <div class="card-content">
+          <span class="category-tag-hp">
+            {{ noticia.source?.name || 'Mundo Mágico' }}
+          </span>
+          <h2 class="title">{{ noticia.title }}</h2>
+          <p class="description">{{ noticia.description }}</p>
+          <div class="footer">
+            <a [href]="noticia.url" target="_blank" class="read-more-hp">
+              Leer más <ion-icon name="flashlight-outline"></ion-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</ion-content>  
